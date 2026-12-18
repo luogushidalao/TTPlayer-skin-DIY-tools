@@ -1,0 +1,58 @@
+<dialog class=designer id=gifDialog>
+<form method=dialog class=row><b>GIF · 选择素材帧</b><button value=cancel>取消</button></form>
+<div class=gifPair><div>原图播放<img class=checker id=gifMotion alt="动图预览"></div><div>选中画面<canvas class=checker id=gifStill></canvas></div></div>
+<div class=tools><button id=gifPrev>上一帧</button>第 <input type=number min=1 id=gifNumber> 帧 <button id=gifNext>下一帧</button><small id=gifCount></small></div>
+<input id=gifFrame type=range min=1 step=1>
+<p>保留所选帧的透明区域。皮肤导出为静态 BMP，不包含 GIF 动画。</p>
+<div class=row><small id=gifStatus></small><button id=gifUse class=accent>使用此帧</button></div></dialog>
+<dialog class=designer id=trimDialog>
+<form method=dialog class=row><b id=trimTitle></b><button>取消</button></form>
+<p>拖动框选，拖右下角调整尺寸。勾选移动选区后可整体拖动。</p>
+<canvas id=trimCanvas class=checker></canvas>
+<div class=tools>X <input type=number id=trimX> Y <input type=number id=trimY> 宽 <input type=number id=trimW> 高 <input type=number id=trimH><label><input type=checkbox id=trimMove>移动选区</label></div>
+<div class=row><button id=trimFull>恢复全图</button><button class=accent id=trimUse>使用裁剪区域</button></div></dialog>
+<dialog id=cutDialog class=designer>
+<form method=dialog class=row><b id=cutTitle></b><button>取消</button></form>
+<div class=designBody>
+<div><canvas class=checker id=cutPreview width=480 height=300></canvas>
+<p id=cutInfo></p><label class=fileButton>选择轮廓图片<input type=file hidden id=cutFile accept="image/png,image/webp,image/jpeg,image/bmp,image/gif"></label>
+<p>默认使用当前照片或底图，也可单独上传。棋盘格区域导出后透明，原生控件仍需放在主体内。</p></div>
+<div id=cutSettings>
+<label>去底方式<select id=cutMode><option value=auto>自动识别边角底色</option><option value=alpha>透明通道</option><option value=white>白底</option><option value=green>绿幕</option><option value=key>指定底色</option></select></label>
+<div id=cutColorOptions>
+<label class=row id=cutKeyRow>底色<input type=color id=cutKey value=#00ff00></label>
+<label>底色容差 <output id=cutTolOut></output><input type=range min=0 max=100 id=cutTol></label>
+<label><input id=cutEdge type=checkbox checked> 只去除边缘相连的底色</label></div>
+<label>透明通道阈值 <output id=cutAlphaOut></output><input type=range min=1 max=255 id=cutAlpha></label>
+<label><input id=cutStretch type=checkbox> 拉伸至窗口尺寸</label>
+<label><input id=cutArt type=checkbox checked> 同时使用主体图片作为背景</label>
+<small>默认等比居中。取消使用主体图片后，只应用轮廓。</small>
+</div></div>
+<div class=row><button id=cutRestore>恢复矩形窗口</button><button class=accent id=cutApply>应用轮廓</button></div></dialog>
+<dialog class=designer id=drawDialog>
+<form method=dialog class=row><b>绘制滑杆素材</b><button>取消</button></form>
+<div class=tools><select id=paintPart><option value=railPic>轨道</option><option value=knobPic>滑块</option></select>
+画笔 <input type=color id=brushColor value=#185f59> 粗细 <input type=range id=brushWidth min=1 max=48 value=12>
+<label><input type=checkbox id=eraser> 橡皮</label><button id=paintUndo>撤销</button><button id=paintClear>清空</button></div>
+<canvas id=paintBoard class=checker></canvas>
+<p>透明画布。纵向轨道在这里横着绘制，应用后自动旋转。滑块会自动生成四帧。</p>
+<div class=row><small>在滑杆设计窗口点击“应用设计”后生效。</small><button class=accent id=paintUse>使用绘制结果</button></div></dialog>
+<dialog id=railDialog class=designer>
+<form method=dialog class=row><b id=railTitle></b><button>取消</button></form>
+<div class=designBody>
+<div><canvas id=railSample width=360 height=112></canvas><p id=railReport></p>
+<label>预设样式<select id=railStyle><option value=stock>原版 · PixOS</option><option value=round>圆润胶囊</option><option value=steps>分段刻度</option><option value=steel>拉丝金属</option><option value=glow>霓虹光带</option></select></label>
+<div class=row><label>轨道色 <input id=railColor type=color></label><label>滑块色 <input id=knobColor type=color></label></div>
+<label>轨道粗细<input type=range min=10 max=100 id=railThickness></label>
+<label>轨道长度 <output id=lengthOut></output><input type=range min=10 max=100 id=railLength></label>
+<label>滑块长度比例<input type=range min=50 max=240 id=knobSize></label>
+<label><input id=manualThumb type=checkbox> 独立设置滑块尺寸</label>
+<div id=thumbFields hidden><div class=tools>宽 <input id=thumbW type=number min=1 max=128> 高 <input id=thumbH type=number min=1 max=128> px</div><label><input type=checkbox id=thumbStretch> 拉伸滑块图片以填满尺寸</label></div></div>
+<div><b>自定义图片</b>
+<p>支持 GIF 选帧。轨道可调整长度和粗细，滑块由单张图生成四帧。均衡器请使用纵向轨道图片。</p>
+<div class=row><label class=fileButton>上传轨道<input hidden id=railPic type=file accept="image/*"></label><button id=railPicCrop>裁剪</button><button id=railPicReset>移除</button></div>
+<div class=row><label class=fileButton>上传滑块<input hidden id=knobPic type=file accept="image/*"></label><button id=knobPicCrop>裁剪</button><button id=knobPicReset>移除</button></div>
+<small>上传或绘制的图片优先于预设。轨道居中，长度同步改变滑块行程。</small>
+<button id=paintRail>打开绘图板…</button>
+<label><input type=checkbox id=railPair> <span id=railPairText></span></label>
+</div></div><div class=row><button id=railReset>恢复此杆原版</button><button class=accent id=railApply>应用设计</button></div></dialog>
